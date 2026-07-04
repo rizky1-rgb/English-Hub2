@@ -1,0 +1,1821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>English Text Types - Learning Hub</title>
+  <link href="https://fonts.cdnfonts.com/css/inter" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #0f172a;
+      --bg-secondary: #1e293b;
+      --bg-card: #334155;
+      --bg-hover: #475569;
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent-blue: #3b82f6;
+      --accent-blue-dark: #2563eb;
+      --accent-green: #10b981;
+      --accent-red: #ef4444;
+      --accent-yellow: #f59e0b;
+      --accent-purple: #8b5cf6;
+      --border: #475569;
+      --shadow: rgba(0, 0, 0, 0.3);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .navbar {
+      background-color: var(--bg-secondary);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 6px var(--shadow);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--accent-blue);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      padding: 0.5rem 1rem;
+      border-radius: 0.5rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      white-space: nowrap;
+    }
+
+    .nav-link:hover, .nav-link.active {
+      background-color: var(--bg-hover);
+      color: var(--text-primary);
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      cursor: pointer;
+      padding: 0.5rem;
+    }
+
+    .hamburger span {
+      width: 24px;
+      height: 3px;
+      background-color: var(--text-primary);
+      border-radius: 2px;
+      transition: all 0.3s ease;
+    }
+
+    .main-content {
+      max-width: 1000px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      min-height: calc(100vh - 120px);
+    }
+
+    .page {
+      display: none;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .page-header {
+      margin-bottom: 2rem;
+      text-align: center;
+      padding: 2rem 0;
+    }
+
+    .page-title {
+      font-size: 2.5rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.5rem;
+    }
+
+    .page-subtitle {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+    }
+
+    .card {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 2rem;
+      margin-bottom: 1.5rem;
+      transition: transform 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--accent-blue);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .section-content {
+      color: var(--text-secondary);
+    }
+
+    .section-content p {
+      margin-bottom: 0.75rem;
+    }
+
+    .highlight-box {
+      background-color: var(--bg-card);
+      border-left: 4px solid var(--accent-blue);
+      padding: 1rem;
+      border-radius: 0 0.5rem 0.5rem 0;
+      margin: 1rem 0;
+    }
+
+    .example-box {
+      background-color: var(--bg-primary);
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      padding: 1.25rem;
+      margin: 1rem 0;
+      position: relative;
+    }
+
+    .example-label {
+      position: absolute;
+      top: -0.6rem;
+      left: 1rem;
+      background-color: var(--accent-green);
+      color: white;
+      padding: 0.2rem 0.6rem;
+      border-radius: 0.3rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .example-text {
+      color: var(--text-secondary);
+      font-style: italic;
+      line-height: 1.8;
+    }
+
+    .tag {
+      display: inline-block;
+      background-color: var(--bg-hover);
+      color: var(--text-primary);
+      padding: 0.3rem 0.7rem;
+      border-radius: 0.3rem;
+      font-size: 0.8rem;
+      margin: 0.2rem;
+    }
+
+    .feature-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .feature-list li {
+      padding: 0.5rem 0;
+      padding-left: 1.5rem;
+      position: relative;
+      color: var(--text-secondary);
+    }
+
+    .feature-list li::before {
+      content: "▸";
+      position: absolute;
+      left: 0;
+      color: var(--accent-blue);
+      font-weight: bold;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    .type-card {
+      background-color: var(--bg-card);
+      border-radius: 0.5rem;
+      padding: 1rem;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    .type-card:hover {
+      background-color: var(--bg-hover);
+      transform: scale(1.02);
+    }
+
+    .type-icon {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .type-title {
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .type-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .mistake-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+
+    .mistake-item {
+      padding: 1rem;
+      border-radius: 0.5rem;
+    }
+
+    .mistake-wrong {
+      background-color: rgba(239, 68, 68, 0.1);
+      border: 1px solid var(--accent-red);
+    }
+
+    .mistake-right {
+      background-color: rgba(16, 185, 129, 0.1);
+      border: 1px solid var(--accent-green);
+    }
+
+    .mistake-label {
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+    }
+
+    .mistake-wrong .mistake-label { color: var(--accent-red); }
+    .mistake-right .mistake-label { color: var(--accent-green); }
+
+    .tips-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .tips-list li {
+      padding: 0.6rem 0;
+      padding-left: 2rem;
+      position: relative;
+      color: var(--text-secondary);
+    }
+
+    .tips-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--accent-green);
+      font-weight: bold;
+      font-size: 1.2rem;
+    }
+
+    .assessment-container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .question-card {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .question-number {
+      font-size: 0.85rem;
+      color: var(--accent-blue);
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .question-text {
+      font-size: 1.1rem;
+      color: var(--text-primary);
+      margin-bottom: 1.5rem;
+      line-height: 1.5;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .option {
+      background-color: var(--bg-card);
+      border: 2px solid transparent;
+      border-radius: 0.5rem;
+      padding: 1rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      color: var(--text-secondary);
+    }
+
+    .option:hover {
+      border-color: var(--accent-blue);
+      background-color: var(--bg-hover);
+    }
+
+    .option.selected {
+      border-color: var(--accent-blue);
+      background-color: rgba(59, 130, 246, 0.15);
+      color: var(--text-primary);
+    }
+
+    .option.correct {
+      border-color: var(--accent-green);
+      background-color: rgba(16, 185, 129, 0.15);
+    }
+
+    .option.incorrect {
+      border-color: var(--accent-red);
+      background-color: rgba(239, 68, 68, 0.15);
+    }
+
+    .btn {
+      background-color: var(--accent-blue);
+      color: white;
+      border: none;
+      padding: 1rem 2rem;
+      border-radius: 0.5rem;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      background-color: var(--accent-blue-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-success {
+      background-color: var(--accent-green);
+    }
+
+    .btn-success:hover {
+      background-color: #059669;
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-card);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--bg-hover);
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 2rem;
+    }
+
+    .results-container {
+      text-align: center;
+      padding: 3rem 1rem;
+    }
+
+    .score-circle {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 2rem auto;
+      font-size: 3rem;
+      font-weight: 800;
+      position: relative;
+    }
+
+    .score-circle::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(135deg, var(--accent-blue), var(--accent-green));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin: 2rem 0;
+    }
+
+    .stat-card {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 1.5rem;
+    }
+
+    .stat-value {
+      font-size: 2rem;
+      font-weight: 700;
+    }
+
+    .stat-label {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-top: 0.25rem;
+    }
+
+    .home-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+
+    .home-card {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 2rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .home-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px var(--shadow);
+      border-color: var(--accent-blue);
+    }
+
+    .home-card-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+
+    .home-card-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .home-card-desc {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .conclusion-box {
+      background: linear-gradient(135deg, var(--bg-card), var(--bg-secondary));
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 2rem;
+      margin-top: 1.5rem;
+    }
+
+    .conclusion-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--accent-yellow);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .progress-bar {
+      background-color: var(--bg-card);
+      height: 8px;
+      border-radius: 4px;
+      margin-bottom: 1.5rem;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-blue), var(--accent-green));
+      border-radius: 4px;
+      transition: width 0.3s ease;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      border-radius: 1rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      margin-left: 0.5rem;
+    }
+
+    .badge-blue { background-color: rgba(59, 130, 246, 0.2); color: var(--accent-blue); }
+    .badge-green { background-color: rgba(16, 185, 129, 0.2); color: var(--accent-green); }
+    .badge-purple { background-color: rgba(139, 92, 246, 0.2); color: var(--accent-purple); }
+
+    .story-passage {
+      background-color: var(--bg-primary);
+      border-left: 4px solid var(--accent-purple);
+      padding: 1rem;
+      margin-bottom: 1.5rem;
+      font-style: italic;
+      color: var(--text-secondary);
+      line-height: 1.8;
+    }
+
+    .external-quiz-section {
+      background: linear-gradient(135deg, var(--bg-card), var(--bg-secondary));
+      border: 2px solid var(--accent-purple);
+      border-radius: 1rem;
+      padding: 2rem;
+      margin: 2rem 0;
+      text-align: center;
+    }
+
+    .external-quiz-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--accent-purple);
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .external-quiz-subtitle {
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+      font-size: 0.95rem;
+    }
+
+    .quiz-platform-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .quiz-platform-card {
+      background-color: var(--bg-primary);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 1.5rem;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+
+    .quiz-platform-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px var(--shadow);
+      border-color: var(--accent-purple);
+    }
+
+    .platform-icon {
+      font-size: 2.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .platform-name {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .platform-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    @media (max-width: 768px) {
+      .hamburger { display: flex; }
+      .nav-links { display: none; width: 100%; }
+      .nav-links.show { display: flex; flex-direction: column; }
+      .grid-2, .grid-3, .home-grid, .stats-grid, .mistake-box { grid-template-columns: 1fr; }
+      .page-title { font-size: 1.75rem; }
+      .card { padding: 1.25rem; }
+      .main-content { margin: 1rem auto; padding: 0 0.75rem; }
+      .quiz-platform-grid { grid-template-columns: 1fr; }
+    }
+
+    .structure-box {
+      background-color: var(--bg-primary);
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      padding: 1rem;
+      margin: 0.75rem 0;
+    }
+
+    .structure-step {
+      font-weight: 700;
+      color: var(--accent-blue);
+      margin-bottom: 0.25rem;
+    }
+
+    .lang-feature {
+      background-color: var(--bg-primary);
+      border-radius: 0.5rem;
+      padding: 0.75rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .lang-feature-title {
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 0.25rem;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="logo" onclick="navigate('home')">📚 EnglishHub</div>
+      <div class="hamburger" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </div>
+      <div class="nav-links" id="navLinks">
+        <div class="nav-link" onclick="navigate('home')">🏠 Home</div>
+        <div class="nav-link" onclick="navigate('descriptive-material')">📝 Descriptive</div>
+        <div class="nav-link" onclick="navigate('recount-material')">🔄 Recount</div>
+        <div class="nav-link" onclick="navigate('narrative-material')">📖 Narrative</div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="main-content">
+
+    <!-- HOME PAGE -->
+    <div class="page active" id="page-home">
+      <div class="page-header">
+        <h1 class="page-title">English Text Types</h1>
+        <p class="page-subtitle">Master Descriptive, Recount, and Narrative texts with examples and quizzes</p>
+      </div>
+
+      <div class="home-grid">
+        <div class="home-card" onclick="navigate('descriptive-material')">
+          <div class="home-card-icon">📝</div>
+          <div class="home-card-title">Descriptive Text</div>
+          <div class="home-card-desc">Learn how to describe people, places, animals, and objects in detail</div>
+        </div>
+        <div class="home-card" onclick="navigate('recount-material')">
+          <div class="home-card-icon">🔄</div>
+          <div class="home-card-title">Recount Text</div>
+          <div class="home-card-desc">Retell past experiences and events in chronological order</div>
+        </div>
+        <div class="home-card" onclick="navigate('narrative-material')">
+          <div class="home-card-icon">📖</div>
+          <div class="home-card-title">Narrative Text</div>
+          <div class="home-card-desc">Tell engaging stories with conflict, resolution, and moral lessons</div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top: 1.5rem; text-align: center;">
+        <h3 class="section-title" style="justify-content: center;">🏁 Ready to Test Your Knowledge?</h3>
+        <p class="section-content">Complete all three quizzes to see your overall score! Each quiz has 15 randomized questions.</p>
+        <div class="btn-group" style="justify-content: center;">
+          <button class="btn" onclick="startQuiz('descriptive')">📝 Descriptive Quiz</button>
+          <button class="btn" onclick="startQuiz('recount')">🔄 Recount Quiz</button>
+          <button class="btn" onclick="startQuiz('narrative')">📖 Narrative Quiz</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- DESCRIPTIVE MATERIAL PAGE -->
+    <div class="page" id="page-descriptive-material">
+      <div class="page-header">
+        <h1 class="page-title">Descriptive Text</h1>
+        <p class="page-subtitle">Learn to describe people, places, animals, and things in vivid detail</p>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">🔍 Definition</h2>
+        <div class="highlight-box">
+          Descriptive text describes a specific person, place, animal, or thing in detail so the reader can clearly imagine it.
+        </div>
+        <p class="section-content">👉 It answers: <strong>"What does it look like?"</strong></p>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">🎯 Purpose</h2>
+        <ul class="feature-list">
+          <li>Describe a specific object clearly</li>
+          <li>Give detailed information</li>
+          <li>Help readers visualize something</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">🧱 Generic Structure</h2>
+        <div class="structure-box">
+          <div class="structure-step">1. Identification</div>
+          <p>Introduces the object being described. Tells who/what is being described and gives general information.</p>
+        </div>
+        <div class="structure-box">
+          <div class="structure-step">2. Description</div>
+          <p>Provides detailed information including physical appearance, characteristics, qualities, behaviors, and parts.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">✍️ Language Features</h2>
+        <div class="grid-2">
+          <div class="lang-feature">
+            <div class="lang-feature-title">Simple Present Tense</div>
+            <p>Used for general facts</p>
+            <em>She is beautiful. The dog has brown fur.</em>
+          </div>
+          <div class="lang-feature">
+            <div class="lang-feature-title">Adjectives</div>
+            <p>Describing words for detail</p>
+            <em>Big, beautiful, clean, tall</em>
+          </div>
+          <div class="lang-feature">
+            <div class="lang-feature-title">Linking Verbs</div>
+            <p>Connect subject to description</p>
+            <em>is, am, are, looks, seems</em>
+          </div>
+          <div class="lang-feature">
+            <div class="lang-feature-title">Sensory Language</div>
+            <p>Five senses for vividness</p>
+            <em>The air smells fresh. The sand feels soft.</em>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">⚠️ Common Mistakes</h2>
+        <div class="mistake-box">
+          <div class="mistake-item mistake-wrong">
+            <div class="mistake-label">❌ Incorrect</div>
+            She have long hair
+          </div>
+          <div class="mistake-item mistake-right">
+            <div class="mistake-label">✔ Correct</div>
+            She has long hair
+          </div>
+        </div>
+        <div class="mistake-box">
+          <div class="mistake-item mistake-wrong">
+            <div class="mistake-label">❌ Incorrect</div>
+            The place is very beauty
+          </div>
+          <div class="mistake-item mistake-right">
+            <div class="mistake-label">✔ Correct</div>
+            The place is very beautiful
+          </div>
+        </div>
+      </div>
+
+      <div class="btn-group">
+        <button class="btn btn-secondary" onclick="navigate('home')">← Back to Home</button>
+        <button class="btn" onclick="startQuiz('descriptive')">Take Quiz →</button>
+      </div>
+    </div>
+
+    <!-- RECOUNT MATERIAL PAGE -->
+    <div class="page" id="page-recount-material">
+      <div class="page-header">
+        <h1 class="page-title">Recount Text</h1>
+        <p class="page-subtitle">Learn to retell past experiences and events in chronological order</p>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">🔍 Definition</h2>
+        <div class="highlight-box">
+          Recount text tells about past events or experiences in chronological order (based on time sequence).
+        </div>
+        <p class="section-content">👉 It answers: <strong>"What happened?"</strong></p>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">🧱 Generic Structure</h2>
+        <div class="structure-box">
+          <div class="structure-step">1. Orientation</div>
+          <p>Introduces the background of the story. Answers: Who was involved? Where did it happen? When did it happen?</p>
+        </div>
+        <div class="structure-box">
+          <div class="structure-step">2. Events</div>
+          <p>Tells the series of events in chronological order (First, Then, After that, Next, Finally).</p>
+        </div>
+        <div class="structure-box">
+          <div class="structure-step">3. Re-orientation (Optional)</div>
+          <p>Closes the story with personal comments or feelings about the experience.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">✍️ Language Features</h2>
+        <div class="grid-2">
+          <div class="lang-feature">
+            <div class="lang-feature-title">Simple Past Tense</div>
+            <p>Used for past events</p>
+            <em>I went to the beach. She visited her grandmother.</em>
+          </div>
+          <div class="lang-feature">
+            <div class="lang-feature-title">Time Connectors</div>
+            <p>Show sequence of events</p>
+            <em>First, Then, After that, Next, Finally</em>
+          </div>
+        </div>
+      </div>
+
+      <div class="btn-group">
+        <button class="btn btn-secondary" onclick="navigate('home')">← Back to Home</button>
+        <button class="btn" onclick="startQuiz('recount')">Take Quiz →</button>
+      </div>
+    </div>
+
+    <!-- NARRATIVE MATERIAL PAGE -->
+    <div class="page" id="page-narrative-material">
+      <div class="page-header">
+        <h1 class="page-title">Narrative Text</h1>
+        <p class="page-subtitle">Learn to tell engaging stories with conflict, resolution, and moral lessons</p>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">🔍 Definition</h2>
+        <div class="highlight-box">
+          Narrative text tells a story or series of events, usually fictional, to entertain readers.
+        </div>
+        <p class="section-content">👉 It answers: <strong>"What story is being told?"</strong></p>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">🧱 Generic Structure</h2>
+        <div class="structure-box">
+          <div class="structure-step">1. Orientation</div>
+          <p>Introduces the story: Characters (who), Setting (where & when)</p>
+        </div>
+        <div class="structure-box">
+          <div class="structure-step">2. Complication</div>
+          <p>Presents the problem or conflict. This is where the story becomes interesting.</p>
+        </div>
+        <div class="structure-box">
+          <div class="structure-step">3. Resolution</div>
+          <p>Shows how the problem is solved. Can be a happy ending or sad ending.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">✍️ Language Features</h2>
+        <div class="grid-2">
+          <div class="lang-feature">
+            <div class="lang-feature-title">Simple Past Tense</div>
+            <p>Used for past story events</p>
+            <em>Once upon a time, there was a king.</em>
+          </div>
+          <div class="lang-feature">
+            <div class="lang-feature-title">Direct Speech</div>
+            <p>Show conversations</p>
+            <em>"Help me!" she said.</em>
+          </div>
+        </div>
+      </div>
+
+      <div class="btn-group">
+        <button class="btn btn-secondary" onclick="navigate('home')">← Back to Home</button>
+        <button class="btn" onclick="startQuiz('narrative')">Take Quiz →</button>
+      </div>
+    </div>
+
+    <!-- QUIZ PAGE (Generic for all types) -->
+    <div class="page" id="page-quiz">
+      <div class="page-header">
+        <h1 class="page-title" id="quiz-title">Quiz</h1>
+        <p class="page-subtitle">Test your understanding with critical thinking questions</p>
+      </div>
+
+      <div class="assessment-container" id="quiz-container">
+        <div class="progress-bar">
+          <div class="progress-fill" style="width: 0%" id="quiz-progress"></div>
+        </div>
+        
+        <div id="questions-area"></div>
+
+        <div class="btn-group">
+          <button class="btn btn-secondary" onclick="exitQuiz()">← Exit Quiz</button>
+          <button class="btn btn-success" id="submit-btn" onclick="submitCurrentQuiz()">Submit Answers</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- RESULTS PAGE -->
+    <div class="page" id="page-results">
+      <div class="page-header">
+        <h1 class="page-title">Quiz Results</h1>
+        <p class="page-subtitle">Here's how you performed</p>
+      </div>
+
+      <div class="results-container">
+        <div class="score-circle" id="score-display">0</div>
+        <p style="font-size: 1.25rem; color: var(--text-secondary); margin-bottom: 0.5rem;" id="score-message">Great effort!</p>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-value" style="color: var(--accent-green);" id="correct-count">0</div>
+            <div class="stat-label">Correct</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" style="color: var(--accent-red);" id="wrong-count">0</div>
+            <div class="stat-label">Wrong</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" style="color: var(--accent-blue);" id="total-answered">0</div>
+            <div class="stat-label">Total</div>
+          </div>
+        </div>
+
+        <div class="card" style="text-align: left; margin-top: 1.5rem;">
+          <h3 class="section-title">📊 Detailed Results</h3>
+          <div id="results-details"></div>
+        </div>
+
+        <!-- External Quiz Platforms Section -->
+        <div class="external-quiz-section">
+          <div class="external-quiz-title">🚀 Want More Challenges?</div>
+          <p class="external-quiz-subtitle">If you found these quizzes too easy, try these external platforms for more advanced practice!</p>
+          
+          <div class="quiz-platform-grid">
+            <a href="https://wayground.com" target="_blank" class="quiz-platform-card">
+              <div class="platform-icon">🎮</div>
+              <div class="platform-name">Wayground</div>
+              <div class="platform-desc">Interactive learning games and quizzes with various difficulty levels</div>
+            </a>
+            
+            <a href="https://kahoot.com" target="_blank" class="quiz-platform-card">
+              <div class="platform-icon">🏆</div>
+              <div class="platform-name">Kahoot!</div>
+              <div class="platform-desc">Game-based learning platform with competitive quizzes</div>
+            </a>
+          </div>
+          
+          <p style="margin-top: 1.5rem; color: var(--text-muted); font-size: 0.9rem;">
+            💡 <strong>Tip:</strong> These platforms offer more advanced questions, timed challenges, and competitive modes to push your skills further!
+          </p>
+        </div>
+
+        <div class="btn-group" style="justify-content: center; margin-top: 2rem;">
+          <button class="btn btn-secondary" onclick="navigate('home')">← Back to Home</button>
+          <button class="btn" id="retake-btn" onclick="retakeQuiz()">Retake Quiz</button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    // Question Banks
+    const questionBanks = {
+      descriptive: [
+        {
+          type: 'concept',
+          question: "Which tense is primarily used in descriptive text to state general facts?",
+          options: ["Simple Past Tense", "Simple Present Tense", "Future Tense", "Past Perfect Tense"],
+          answer: 1
+        },
+        {
+          type: 'concept',
+          question: "What is the generic structure of a descriptive text?",
+          options: ["Orientation - Events - Reorientation", "Identification - Description", "Complication - Resolution", "Thesis - Arguments - Conclusion"],
+          answer: 1
+        },
+        {
+          type: 'application',
+          passage: "My bedroom is my favorite place. It has blue walls and a large window that lets in sunlight. There is a comfortable bed with soft pillows.",
+          question: "Based on the text above, which part represents the 'Description'?",
+          options: ["My bedroom is my favorite place", "It has blue walls and a large window...", "My bedroom", "The sunlight"],
+          answer: 1
+        },
+        {
+          type: 'critical',
+          passage: "Mr. Smith is a strict teacher. He always wears a black suit and carries a leather bag. His eyes are sharp, and he rarely smiles during class.",
+          question: "What impression does the writer want to convey about Mr. Smith?",
+          options: ["He is a friendly and funny person", "He is a serious and disciplined person", "He is poor and careless", "He is a new student"],
+          answer: 1
+        },
+        {
+          type: 'grammar',
+          question: "Identify the error in this sentence: 'The cat have white fur and blue eyes.'",
+          options: ["white", "blue", "have", "eyes"],
+          answer: 2
+        },
+        {
+          type: 'application',
+          passage: "Borobudur Temple is located in Central Java. It is the largest Buddhist temple in the world. The temple has many stupas and relief panels.",
+          question: "Why is this text considered a descriptive text?",
+          options: ["It tells a story about the temple's history", "It describes the specific features of Borobudur", "It persuades people to visit Java", "It explains how to build a temple"],
+          answer: 1
+        },
+        {
+          type: 'critical',
+          question: "Which of the following sentences uses sensory language effectively?",
+          options: ["The food was good.", "The spicy aroma of the curry filled the room, making my mouth water.", "I ate dinner at 7 PM.", "The restaurant is big."],
+          answer: 1
+        },
+        {
+          type: 'concept',
+          question: "What is the main purpose of a descriptive text?",
+          options: ["To entertain the reader with a joke", "To describe a particular person, place, or thing", "To argue an opinion", "To retell past events"],
+          answer: 1
+        },
+        {
+          type: 'grammar',
+          question: "Choose the correct adjective order: 'She has a _____ car.'",
+          options: ["red sporty new", "new red sporty", "sporty new red", "new sporty red"],
+          answer: 1
+        },
+        {
+          type: 'application',
+          passage: "The library is quiet. Students sit at wooden tables, reading books. The smell of old paper fills the air.",
+          question: "Which sense is NOT appealed to in the text above?",
+          options: ["Sight", "Smell", "Hearing", "Taste"],
+          answer: 3
+        },
+        {
+          type: 'critical',
+          question: "If a text says 'The city is bustling with activity,' what does 'bustling' imply?",
+          options: ["Empty and quiet", "Busy and full of energy", "Dirty and messy", "Old and abandoned"],
+          answer: 1
+        },
+        {
+          type: 'concept',
+          question: "Which word is a linking verb commonly found in descriptive texts?",
+          options: ["Ran", "Looks", "Wrote", "Jumped"],
+          answer: 1
+        },
+        {
+          type: 'application',
+          passage: "My dog, Bruno, is a Golden Retriever. He has golden fur that shines in the sun. He is very loyal and loves to play fetch.",
+          question: "What is the 'Identification' part of this text?",
+          options: ["He has golden fur", "My dog, Bruno, is a Golden Retriever", "He is very loyal", "Loves to play fetch"],
+          answer: 1
+        },
+        {
+          type: 'critical',
+          question: "Why do writers use specific adjectives instead of general ones in descriptive text?",
+          options: ["To make the text longer", "To create a clearer mental image for the reader", "To confuse the reader", "To follow grammar rules only"],
+          answer: 1
+        },
+        {
+          type: 'grammar',
+          question: "Which sentence is grammatically CORRECT for a descriptive text?",
+          options: ["The mountain were high.", "The mountains is high.", "The mountain is high.", "The mountain are high."],
+          answer: 2
+        },
+        {
+          type: 'application',
+          passage: "The beach has white sand. The waves crash against the shore. The sun sets beautifully in the west.",
+          question: "If you were to add a 'Sound' detail, which would fit best?",
+          options: ["The sand feels warm.", "The seagulls cry loudly overhead.", "The water is blue.", "The palm trees are tall."],
+          answer: 1
+        },
+        {
+          type: 'critical',
+          question: "Read this: 'The room was a disaster zone.' This is an example of:",
+          options: ["Literal description", "Metaphorical description", "Factual report", "Chronological order"],
+          answer: 1
+        },
+        {
+          type: 'concept',
+          question: "Descriptive texts usually focus on:",
+          options: ["A sequence of events", "A specific participant", "An argument", "A scientific process"],
+          answer: 1
+        },
+        {
+          type: 'grammar',
+          question: "Identify the adjective in this sentence: 'The ancient castle stands on the hill.'",
+          options: ["Castle", "Stands", "Ancient", "Hill"],
+          answer: 2
+        },
+        {
+          type: 'application',
+          passage: "Elephants are large mammals. They have thick grey skin and long trunks. They live in herds in Africa and Asia.",
+          question: "This text is describing:",
+          options: ["One specific elephant named Dumbo", "Elephants as a species", "How to hunt elephants", "The history of zoos"],
+          answer: 1
+        }
+      ],
+      recount: [
+        {
+          type: 'concept',
+          question: "Which tense is predominantly used in recount text?",
+          options: ["Simple Present Tense", "Simple Past Tense", "Future Tense", "Present Continuous"],
+          answer: 1
+        },
+        {
+          type: 'concept',
+          question: "What is the correct generic structure of a recount text?",
+          options: ["Identification - Description", "Orientation - Complication - Resolution", "Orientation - Events - Reorientation", "Thesis - Argument - Recommendation"],
+          answer: 2
+        },
+        {
+          type: 'application',
+          passage: "Last holiday, I went to Bali. First, I visited Kuta Beach. Then, I enjoyed the sunset. It was a wonderful trip.",
+          question: "Which sentence represents the 'Reorientation'?",
+          options: ["Last holiday, I went to Bali.", "First, I visited Kuta Beach.", "Then, I enjoyed the sunset.", "It was a wonderful trip."],
+          answer: 3
+        },
+        {
+          type: 'critical',
+          passage: "Yesterday, Sarah missed the bus. She ran to school but arrived late. The teacher was not happy.",
+          question: "What is the main complication or problem in this short recount?",
+          options: ["Sarah woke up early", "Sarah missed the bus and was late", "The teacher was happy", "Sarah took a taxi"],
+          answer: 1
+        },
+        {
+          type: 'grammar',
+          question: "Which is the correct past form of 'go'?",
+          options: ["Goed", "Gone", "Went", "Going"],
+          answer: 2
+        },
+        {
+          type: 'application',
+          passage: "On Monday, we had a math test. I studied hard the night before. During the test, I felt confident. I hope I get a good grade.",
+          question: "Why is this text considered a Personal Recount?",
+          options: ["It describes a math book", "It retells the writer's personal experience", "It argues about math education", "It explains how to take a test"],
+          answer: 1
+        },
+        {
+          type: 'critical',
+          question: "What is the function of time connectors like 'First', 'Then', 'After that' in a recount text?",
+          options: ["To describe physical appearance", "To show the chronological order of events", "To persuade the reader", "To introduce characters"],
+          answer: 1
+        },
+        {
+          type: 'grammar',
+          question: "Identify the error: 'We eat dinner at the restaurant last night.'",
+          options: ["We", "eat", "dinner", "last night"],
+          answer: 1
+        },
+        {
+          type: 'application',
+          passage: "The fire alarm rang at 10 AM. Everyone evacuated the building calmly. We waited outside for 20 minutes. It turned out to be a drill.",
+          question: "What type of recount is this likely to be?",
+          options: ["Personal Recount", "Factual Recount", "Imaginative Recount", "Descriptive Text"],
+          answer: 1
+        },
+        {
+          type: 'critical',
+          question: "If a recount text lacks a 'Reorientation', is it still valid?",
+          options: ["No, it is incomplete", "Yes, because Reorientation is optional", "No, it becomes a narrative", "Yes, but it must be longer"],
+          answer: 1
+        },
+        {
+          type: 'concept',
+          question: "What is the purpose of the 'Orientation' in a recount text?",
+          options: ["To solve the problem", "To introduce who, where, and when", "To give a moral lesson", "To describe an object"],
+          answer: 1
+        },
+        {
+          type: 'application',
+          passage: "I bought a new phone. It broke after one day. I returned it to the store. The clerk gave me a refund.",
+          question: "Which event happens LAST in the sequence?",
+          options: ["Buying the phone", "The phone breaking", "Returning it", "Getting a refund"],
+          answer: 3
+        },
+        {
+          type: 'grammar',
+          question: "Which sentence is in the Simple Past Tense?",
+          options: ["I am playing soccer.", "I play soccer every day.", "I played soccer yesterday.", "I will play soccer tomorrow."],
+          answer: 2
+        },
+        {
+          type: 'critical',
+          passage: "The trip was exhausting. We walked for hours under the hot sun. My feet blistered, and I just wanted to sleep.",
+          question: "What is the writer's feeling towards the experience?",
+          options: ["Excited and happy", "Tired and uncomfortable", "Angry and violent", "Indifferent"],
+          answer: 1
+        },
+        {
+          type: 'concept',
+          question: "Which of the following is NOT a typical feature of a recount text?",
+          options: ["Past tense verbs", "Time connectives", "Specific participants", "General truth statements"],
+          answer: 3
+        },
+        {
+          type: 'application',
+          passage: "Last year, my family moved to a new house. It was a big change. We packed our boxes and hired a truck.",
+          question: "Who are the participants in this text?",
+          options: ["The writer and their teacher", "The writer and their family", "The movers only", "The neighbors"],
+          answer: 1
+        },
+        {
+          type: 'grammar',
+          question: "Change to past tense: 'She writes a letter.'",
+          options: ["She write a letter.", "She written a letter.", "She wrote a letter.", "She writing a letter."],
+          answer: 2
+        },
+        {
+          type: 'critical',
+          question: "Why is chronological order important in a recount?",
+          options: ["It makes the story funnier", "It helps the reader follow the sequence of events logically", "It allows for more adjectives", "It is required by law"],
+          answer: 1
+        },
+        {
+          type: 'application',
+          passage: "We arrived at the airport. We checked in our luggage. We boarded the plane.",
+          question: "What would logically come NEXT in this recount?",
+          options: ["We packed our bags at home.", "The plane took off.", "We bought the tickets last month.", "We slept in our beds."],
+          answer: 1
+        },
+        {
+          type: 'concept',
+          question: "A news report about a robbery is an example of:",
+          options: ["Personal Recount", "Factual Recount", "Narrative", "Descriptive"],
+          answer: 1
+        }
+      ],
+      narrative: [
+        {
+          type: 'concept',
+          question: "What is the primary social function of a narrative text?",
+          options: ["To describe a place", "To entertain and amuse the reader", "To report facts", "To explain a process"],
+          answer: 1
+        },
+        {
+          type: 'concept',
+          question: "Which structure element introduces the conflict in a story?",
+          options: ["Orientation", "Complication", "Resolution", "Reorientation"],
+          answer: 1
+        },
+        {
+          type: 'application',
+          passage: "Once upon a time, there lived a kind princess. One day, a dragon attacked the village. The princess fought bravely and defeated the dragon. They lived happily ever after.",
+          question: "Which part is the 'Resolution'?",
+          options: ["Once upon a time...", "One day, a dragon attacked...", "The princess fought bravely and defeated the dragon.", "They lived happily ever after."],
+          answer: 2
+        },
+        {
+          type: 'critical',
+          passage: "The boy cried wolf twice. When the real wolf came, no one believed him.",
+          question: "What is the moral lesson of this story?",
+          options: ["Wolves are dangerous", "Don't lie, or people won't trust you", "Boys should not herd sheep", "Always carry a stick"],
+          answer: 1
+        },
+        {
+          type: 'grammar',
+          question: "Which tense is standard for traditional narratives?",
+          options: ["Simple Present", "Simple Past", "Future Perfect", "Present Continuous"],
+          answer: 1
+        },
+        {
+          type: 'application',
+          passage: "'Help!' screamed Anna. The thief grabbed her bag and ran into the alley. A police officer saw him and gave chase.",
+          question: "What language feature is used in 'Help!' screamed Anna?",
+          options: ["Adjective", "Direct Speech", "Passive Voice", "Time Connector"],
+          answer: 1
+        },
+        {
+          type: 'critical',
+          question: "How is a Narrative different from a Recount?",
+          options: ["Narrative has a conflict/problem; Recount is just a sequence of events", "Narrative uses present tense; Recount uses past", "Narrative is true; Recount is fake", "There is no difference"],
+          answer: 0
+        },
+        {
+          type: 'concept',
+          question: "What is the 'Orientation' in a narrative?",
+          options: ["The end of the story", "The introduction of characters and setting", "The climax of the story", "The moral lesson"],
+          answer: 1
+        },
+        {
+          type: 'application',
+          passage: "Cinderella cleaned the floor while her stepsisters went to the ball. She was sad but hopeful.",
+          question: "Who is the protagonist in this snippet?",
+          options: ["The stepsisters", "Cinderella", "The Prince", "The floor"],
+          answer: 1
+        },
+        {
+          type: 'grammar',
+          question: "Identify the action verb: 'The knight drew his sword.'",
+          options: ["The", "Knight", "Drew", "Sword"],
+          answer: 2
+        },
+        {
+          type: 'critical',
+          passage: "The tortoise and the hare raced. The hare slept, thinking he would win easily. The tortoise kept walking slowly and won.",
+          question: "What character trait does the Hare display?",
+          options: ["Perseverance", "Arrogance/Overconfidence", "Kindness", "Fear"],
+          answer: 1
+        },
+        {
+          type: 'concept',
+          question: "Which of the following is a type of narrative text?",
+          options: ["News Item", "Fable", "Procedure", "Report"],
+          answer: 1
+        },
+        {
+          type: 'application',
+          passage: "Suddenly, the lights went out. A loud crash was heard. Everyone froze in fear.",
+          question: "The word 'Suddenly' functions as a:",
+          options: ["Adjective", "Time connector/Transition", "Noun", "Pronoun"],
+          answer: 1
+        },
+        {
+          type: 'critical',
+          question: "Why do authors use direct speech in narratives?",
+          options: ["To make the text longer", "To make the characters feel more real and alive", "To avoid using past tense", "To describe the setting"],
+          answer: 1
+        },
+        {
+          type: 'grammar',
+          question: "Which sentence is grammatically INCORRECT for a narrative?",
+          options: ["He walked to the door.", "She opens the window yesterday.", "They saw a ghost.", "It was a dark night."],
+          answer: 1
+        },
+        {
+          type: 'application',
+          passage: "Malin Kundang sailed away. He became rich. He returned home but denied his mother. His mother cursed him, and he turned into stone.",
+          question: "What is the complication in this legend?",
+          options: ["He sailed away", "He became rich", "He denied his mother", "He turned into stone"],
+          answer: 2
+        },
+        {
+          type: 'concept',
+          question: "What is the 'Climax' of a story?",
+          options: ["The beginning", "The most intense point of the conflict", "The ending", "The description of the hero"],
+          answer: 1
+        },
+        {
+          type: 'critical',
+          question: "If a story has no resolution, how might the reader feel?",
+          options: ["Satisfied", "Confused or unsatisfied", "Hungry", "Sleepy"],
+          answer: 1
+        },
+        {
+          type: 'application',
+          passage: "The witch cast a spell. The prince fell into a deep sleep.",
+          question: "This text likely belongs to which genre?",
+          options: ["Science Fiction", "Fairy Tale/Fantasy", "Historical Recount", "News Report"],
+          answer: 1
+        },
+        {
+          type: 'grammar',
+          question: "Choose the correct irregular past verb: 'The bird _____ away.'",
+          options: ["Fly", "Flew", "Flown", "Flying"],
+          answer: 1
+        }
+      ]
+    };
+
+    let currentQuizType = '';
+    let currentQuestions = [];
+    let userAnswers = {};
+    let quizSubmitted = false;
+
+    // ========== STATE PERSISTENCE (Session Storage) ==========
+    const STATE_KEYS = {
+      currentPage: 'englishhub_currentPage',
+      quizState: 'englishhub_quizState',
+      lastResults: 'englishhub_lastResults'
+    };
+
+    function saveState() {
+      try {
+        // Determine current page
+        const activePage = document.querySelector('.page.active');
+        const currentPageId = activePage ? activePage.id.replace('page-', '') : 'home';
+        sessionStorage.setItem(STATE_KEYS.currentPage, currentPageId);
+
+        // Save quiz state if in quiz page
+        if (currentPageId === 'quiz' && currentQuizType) {
+          const quizState = {
+            type: currentQuizType,
+            questions: currentQuestions,
+            answers: userAnswers,
+            submitted: quizSubmitted
+          };
+          sessionStorage.setItem(STATE_KEYS.quizState, JSON.stringify(quizState));
+        } else if (currentPageId !== 'quiz') {
+          sessionStorage.removeItem(STATE_KEYS.quizState);
+        }
+      } catch (e) {
+        console.warn('Could not save state:', e);
+      }
+    }
+
+    function saveResults(resultsData) {
+      try {
+        sessionStorage.setItem(STATE_KEYS.lastResults, JSON.stringify(resultsData));
+      } catch (e) {
+        console.warn('Could not save results:', e);
+      }
+    }
+
+    function loadState() {
+      try {
+        const savedPage = sessionStorage.getItem(STATE_KEYS.currentPage);
+        const savedQuizState = sessionStorage.getItem(STATE_KEYS.quizState);
+        const savedResults = sessionStorage.getItem(STATE_KEYS.lastResults);
+
+        if (savedPage === 'quiz' && savedQuizState) {
+          // Restore quiz
+          const state = JSON.parse(savedQuizState);
+          currentQuizType = state.type;
+          currentQuestions = state.questions;
+          userAnswers = state.answers || {};
+          quizSubmitted = state.submitted || false;
+
+          // Render questions
+          renderQuestions();
+
+          // Restore title
+          const titles = {
+            descriptive: 'Descriptive Text Quiz',
+            recount: 'Recount Text Quiz',
+            narrative: 'Narrative Text Quiz'
+          };
+          document.getElementById('quiz-title').textContent = titles[currentQuizType] || 'Quiz';
+
+          // Restore progress
+          const progress = (Object.keys(userAnswers).length / 15) * 100;
+          document.getElementById('quiz-progress').style.width = progress + '%';
+
+          // Restore selected options
+          Object.keys(userAnswers).forEach(qIndex => {
+            const optIndex = userAnswers[qIndex];
+            const optEl = document.getElementById(`opt-${qIndex}-${optIndex}`);
+            if (optEl) optEl.classList.add('selected');
+          });
+
+          // If submitted, disable submit button
+          if (quizSubmitted) {
+            document.getElementById('submit-btn').disabled = true;
+            document.getElementById('submit-btn').style.opacity = '0.5';
+          } else {
+            document.getElementById('submit-btn').disabled = false;
+            document.getElementById('submit-btn').style.opacity = '1';
+          }
+
+          navigate('quiz', true);
+        } else if (savedPage === 'results' && savedResults) {
+          // Restore results page
+          const results = JSON.parse(savedResults);
+          displayResults(results);
+          navigate('results', true);
+        } else if (savedPage && document.getElementById('page-' + savedPage)) {
+          navigate(savedPage, true);
+        } else {
+          navigate('home', true);
+        }
+      } catch (e) {
+        console.warn('Could not load state:', e);
+        navigate('home', true);
+      }
+    }
+
+    function displayResults(data) {
+      document.getElementById('score-display').textContent = data.percentage + '%';
+      document.getElementById('correct-count').textContent = data.correct;
+      document.getElementById('wrong-count').textContent = data.wrong;
+      document.getElementById('total-answered').textContent = data.total;
+      document.getElementById('results-details').innerHTML = data.detailsHtml;
+      document.getElementById('score-message').textContent = data.message;
+    }
+
+    // ========== NAVIGATION ==========
+    function navigate(pageId, skipSave = false) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      const page = document.getElementById('page-' + pageId);
+      if (page) {
+        page.classList.add('active');
+      }
+      
+      // Update nav active state
+      document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+      document.querySelectorAll('.nav-link').forEach(link => {
+        if (pageId.includes('descriptive') && link.textContent.includes('Descriptive')) link.classList.add('active');
+        else if (pageId.includes('recount') && link.textContent.includes('Recount')) link.classList.add('active');
+        else if (pageId.includes('narrative') && link.textContent.includes('Narrative')) link.classList.add('active');
+        else if (pageId === 'home' && link.textContent.includes('Home')) link.classList.add('active');
+      });
+
+      document.getElementById('navLinks').classList.remove('show');
+      window.scrollTo(0, 0);
+
+      // Save state unless skipped (during initial load)
+      if (!skipSave) {
+        saveState();
+      }
+    }
+
+    function toggleMenu() {
+      document.getElementById('navLinks').classList.toggle('show');
+    }
+
+    function shuffleArray(array) {
+      for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+      }
+      return array;
+    }
+
+    function startQuiz(type) {
+      currentQuizType = type;
+      userAnswers = {};
+      quizSubmitted = false;
+      
+      // Get all questions for this type
+      const allQuestions = [...questionBanks[type]];
+      
+      // Shuffle and pick 15
+      shuffleArray(allQuestions);
+      currentQuestions = allQuestions.slice(0, 15);
+      
+      // Render questions
+      renderQuestions();
+      
+      // Update title
+      const titles = {
+        descriptive: 'Descriptive Text Quiz',
+        recount: 'Recount Text Quiz',
+        narrative: 'Narrative Text Quiz'
+      };
+      document.getElementById('quiz-title').textContent = titles[type];
+      
+      // Reset progress
+      document.getElementById('quiz-progress').style.width = '0%';
+      document.getElementById('submit-btn').disabled = false;
+      document.getElementById('submit-btn').style.opacity = '1';
+
+      // Clear any previous quiz state from storage
+      sessionStorage.removeItem(STATE_KEYS.quizState);
+      sessionStorage.removeItem(STATE_KEYS.lastResults);
+      
+      navigate('quiz');
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById('questions-area');
+      container.innerHTML = '';
+      
+      currentQuestions.forEach((q, index) => {
+        const qNum = index + 1;
+        let badgeClass = 'badge-blue';
+        let badgeText = 'Concept';
+        
+        if (q.type === 'application') {
+          badgeClass = 'badge-green';
+          badgeText = 'Application';
+        } else if (q.type === 'critical') {
+          badgeClass = 'badge-purple';
+          badgeText = 'Critical Thinking';
+        } else if (q.type === 'grammar') {
+          badgeClass = 'badge-blue';
+          badgeText = 'Grammar';
+        }
+
+        let passageHtml = '';
+        if (q.passage) {
+          passageHtml = `<div class="story-passage">${q.passage}</div>`;
+        }
+
+        let optionsHtml = '';
+        q.options.forEach((opt, optIndex) => {
+          const letter = String.fromCharCode(65 + optIndex);
+          optionsHtml += `
+            <div class="option" id="opt-${index}-${optIndex}" onclick="selectAnswer(${index}, ${optIndex})">
+              <strong>${letter}.</strong> ${opt}
+            </div>
+          `;
+        });
+
+        const html = `
+          <div class="question-card" id="q-card-${index}">
+            <div class="question-number">Question ${qNum} of 15 <span class="badge ${badgeClass}">${badgeText}</span></div>
+            ${passageHtml}
+            <p class="question-text">${q.question}</p>
+            <div class="options">
+              ${optionsHtml}
+            </div>
+          </div>
+        `;
+        container.insertAdjacentHTML('beforeend', html);
+      });
+    }
+
+    function selectAnswer(qIndex, optIndex) {
+      if (quizSubmitted) return; // Prevent changes after submission
+      
+      // Remove selected from siblings
+      const card = document.getElementById(`q-card-${qIndex}`);
+      card.querySelectorAll('.option').forEach(opt => opt.classList.remove('selected'));
+      
+      // Add selected to clicked
+      document.getElementById(`opt-${qIndex}-${optIndex}`).classList.add('selected');
+      
+      // Store answer
+      userAnswers[qIndex] = optIndex;
+      
+      // Update progress
+      const progress = (Object.keys(userAnswers).length / 15) * 100;
+      document.getElementById('quiz-progress').style.width = progress + '%';
+
+      // Save state
+      saveState();
+    }
+
+    function exitQuiz() {
+      // Clear quiz state from storage before exiting
+      sessionStorage.removeItem(STATE_KEYS.quizState);
+      currentQuizType = '';
+      currentQuestions = [];
+      userAnswers = {};
+      quizSubmitted = false;
+      navigate('home');
+    }
+
+    function submitCurrentQuiz() {
+      if (Object.keys(userAnswers).length < 15) {
+        alert('Please answer all 15 questions before submitting.');
+        return;
+      }
+
+      let correct = 0;
+      let detailsHtml = '';
+
+      currentQuestions.forEach((q, index) => {
+        const userAns = userAnswers[index];
+        const isCorrect = userAns === q.answer;
+        
+        if (isCorrect) correct++;
+
+        // Highlight UI
+        const card = document.getElementById(`q-card-${index}`);
+        q.options.forEach((_, optIdx) => {
+          const optEl = document.getElementById(`opt-${index}-${optIdx}`);
+          optEl.style.pointerEvents = 'none';
+          
+          if (optIdx === q.answer) {
+            optEl.classList.add('correct');
+          } else if (optIdx === userAns && !isCorrect) {
+            optEl.classList.add('incorrect');
+          }
+        });
+
+        // Build details
+        const userLetter = String.fromCharCode(65 + userAns);
+        const correctLetter = String.fromCharCode(65 + q.answer);
+        
+        detailsHtml += `
+          <div style="padding: 1rem; margin-bottom: 0.75rem; border-radius: 0.5rem; background-color: ${isCorrect ? 'rgba(16,185,129,0.1)' : 'rgba(239,68,68,0.1)'}; border: 1px solid ${isCorrect ? 'var(--accent-green)' : 'var(--accent-red)'};">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <strong>Question ${index + 1}</strong>
+              <span style="color: ${isCorrect ? 'var(--accent-green)' : 'var(--accent-red)'}; font-weight: 600;">
+                ${isCorrect ? '✓ Correct' : '✗ Wrong'}
+              </span>
+            </div>
+            <div style="margin-top: 0.5rem; color: var(--text-muted); font-size: 0.9rem;">
+              Your answer: <strong>${userLetter}</strong> | Correct answer: <strong>${correctLetter}</strong>
+            </div>
+            <div style="margin-top: 0.5rem; font-size: 0.9rem; color: var(--text-secondary);">
+              ${q.options[q.answer]}
+            </div>
+          </div>
+        `;
+      });
+
+      const percentage = Math.round((correct / 15) * 100);
+      const wrong = 15 - correct;
+      
+      // Disable submit
+      document.getElementById('submit-btn').disabled = true;
+      document.getElementById('submit-btn').style.opacity = '0.5';
+
+      let message = '';
+      if (percentage >= 90) message = 'Outstanding! You are a master! 🎉';
+      else if (percentage >= 70) message = 'Great job! Keep it up! 💪';
+      else if (percentage >= 50) message = 'Good effort! Review the material. 📚';
+      else message = 'Keep practicing! Don\'t give up. 💡';
+
+      // Save results for restoration
+      const resultsData = {
+        quizType: currentQuizType,
+        correct: correct,
+        wrong: wrong,
+        total: 15,
+        percentage: percentage,
+        message: message,
+        detailsHtml: detailsHtml
+      };
+      saveResults(resultsData);
+
+      // Mark quiz as submitted
+      quizSubmitted = true;
+      saveState();
+
+      // Display results
+      displayResults(resultsData);
+
+      setTimeout(() => {
+        navigate('results');
+      }, 1500);
+    }
+
+    function retakeQuiz() {
+      // Clear previous results
+      sessionStorage.removeItem(STATE_KEYS.lastResults);
+      sessionStorage.removeItem(STATE_KEYS.quizState);
+      
+      if (currentQuizType) {
+        startQuiz(currentQuizType);
+      } else {
+        navigate('home');
+      }
+    }
+
+    // ========== INITIALIZATION ==========
+    document.addEventListener('DOMContentLoaded', function() {
+      loadState();
+    });
+
+    // Save state before user leaves (tab close, navigation away)
+    window.addEventListener('beforeunload', function() {
+      saveState();
+    });
+  </script>
+
+</body>
+</html>
+
